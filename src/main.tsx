@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
 import App from './App';
 import { RecipePage, ShoppingPage } from './components/RecipePages';
 import CookbookPage from './components/CookbookPage';
@@ -20,5 +21,8 @@ const page = recipeRoute
   : shoppingRoute ? <ShoppingPage/> : cookbookRoute ? <CookbookPage/> : <App/>;
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>{page}</React.StrictMode>
+  <React.StrictMode>
+    {page}
+    <Analytics />
+  </React.StrictMode>
 );
